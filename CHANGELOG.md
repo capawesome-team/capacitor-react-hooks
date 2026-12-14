@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0](https://github.com/capawesome-team/capacitor-react-hooks/compare/v0.1.2...v0.2.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* The hooks now require Capacitor 9 and the plugin versions for it. Four hooks were renamed with the events of their plugins: useRecordingError is now useRecordingFailed, useBackgroundGeolocationSyncFailed is now useBackgroundGeolocationUploadFailed, useGeofenceTransition is now useGeofencesTransitionDetected and useGeofencesSyncFailed is now useGeofencesUploadFailed.
+
+### Features
+
+* **firestore:** add useCollectionGroupSnapshot ([#14](https://github.com/capawesome-team/capacitor-react-hooks/issues/14)) ([383a796](https://github.com/capawesome-team/capacitor-react-hooks/commit/383a796428203fa308893eabc6081019a9a63ba0))
+* support the plugin versions for Capacitor 9 ([#11](https://github.com/capawesome-team/capacitor-react-hooks/issues/11)) ([bceaaa3](https://github.com/capawesome-team/capacitor-react-hooks/commit/bceaaa321d6b6b559545ca1dd5cbc76161edb2b1))
+
 ## [0.1.2](https://github.com/capawesome-team/capacitor-react-hooks/compare/v0.1.1...v0.1.2) (2026-12-14)
 
 
