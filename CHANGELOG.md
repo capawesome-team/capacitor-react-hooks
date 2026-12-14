@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/capawesome-team/capacitor-react-hooks/compare/v0.1.0...v0.1.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* accept newer versions of the plugins as peer dependencies ([#7](https://github.com/capawesome-team/capacitor-react-hooks/issues/7)) ([a127a34](https://github.com/capawesome-team/capacitor-react-hooks/commit/a127a34f5f88572a26144248038f39c793046f18))
+
 ## 0.1.0 (2026-08-17)
 
 
