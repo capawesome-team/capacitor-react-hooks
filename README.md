@@ -29,7 +29,7 @@ Install the Capacitor plugins you want to use hooks for, e.g.:
 npm install @capacitor/network
 ```
 
-Requires React 18 or 19 and Capacitor 8.
+Requires React 18 or 19 and Capacitor 9 or newer.
 
 ## Usage
 
