@@ -37,9 +37,9 @@ jobs:
       - name: Update npm for OIDC trusted publishing
         if: ${{ steps.release-please.outputs.release_created }}
         run: npm install -g npm@latest
-      - name: Authenticate against GitHub Packages
+      - name: Configure Capawesome npm registry token
         if: ${{ steps.release-please.outputs.release_created }}
-        run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GH_PACKAGES_TOKEN }}" >> ~/.npmrc
+        run: echo "//npm.registry.capawesome.io/:_authToken=${{ secrets.CAPAWESOME_NPM_REGISTRY_TOKEN }}" >> ~/.npmrc
       - if: ${{ steps.release-please.outputs.release_created }}
         run: npm ci
       - if: ${{ steps.release-please.outputs.release_created }}
