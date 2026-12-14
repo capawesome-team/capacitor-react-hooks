@@ -3,6 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 
 import {
   useApp,
+  useAppEdgeGesture,
   useAppPause,
   useAppRestoredResult,
   useAppResume,
@@ -39,6 +40,7 @@ const listenerHooks: [string, (callback: () => void, options?: ListenerOptions) 
   ['appUrlOpen', useAppUrlOpen],
   ['appRestoredResult', useAppRestoredResult],
   ['backButton', useBackButton],
+  ['edgeGesture', useAppEdgeGesture],
 ];
 
 describe('capacitor/app', () => {

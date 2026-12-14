@@ -15,7 +15,7 @@ import type { ListenerOptions } from '../../core';
 /**
  * Plugin methods plus `isPluginAvailable`.
  *
- * Only available on Android and iOS.
+ * Only available on Android, iOS and Electron.
  */
 export const useLiveUpdate = createMethodsHook('LiveUpdate', LiveUpdate, [
   'clearBlockedBundles',
@@ -56,7 +56,7 @@ const subscribeToNextBundleSet = pluginEventSubscription<NextBundleSetEvent>(
  * via a single shared plugin listener. `null` while the default bundle is used
  * and `undefined` until the initial value resolves.
  *
- * Only available on Android and iOS.
+ * Only available on Android, iOS and Electron.
  */
 export const useLiveUpdateNextBundle = createPluginStateHook<string | null>({
   load: async () => (await LiveUpdate.getNextBundle()).bundleId,
@@ -66,7 +66,7 @@ export const useLiveUpdateNextBundle = createPluginStateHook<string | null>({
 /**
  * Invokes `callback` whenever the download progress of a bundle changes.
  *
- * Only available on Android and iOS.
+ * Only available on Android, iOS and Electron.
  */
 export function useLiveUpdateDownloadBundleProgress(
   callback: (event: DownloadBundleProgressEvent) => void,
@@ -79,7 +79,7 @@ export function useLiveUpdateDownloadBundleProgress(
  * Invokes `callback` whenever a bundle is set as the next bundle, either by an
  * automatic update or by `setNextBundle`.
  *
- * Only available on Android and iOS.
+ * Only available on Android, iOS and Electron.
  */
 export function useLiveUpdateNextBundleSet(
   callback: (event: NextBundleSetEvent) => void,
@@ -91,7 +91,7 @@ export function useLiveUpdateNextBundleSet(
 /**
  * Invokes `callback` after the app has been reloaded by `reload`.
  *
- * Only available on Android and iOS.
+ * Only available on Android, iOS and Electron.
  */
 export function useLiveUpdateReloaded(callback: () => void, options?: ListenerOptions): void {
   usePluginListener<void>(LiveUpdate, 'reloaded', callback, options);

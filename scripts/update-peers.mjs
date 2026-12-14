@@ -1,6 +1,7 @@
 // Regenerates peerDependencies and peerDependenciesMeta from the Capacitor
 // plugin devDependencies: every plugin becomes an optional peer with the tested
-// major version as its lower bound. `@capacitor/core` and `react` stay required.
+// major version as its lower bound, or the tested minor version below version 1.
+// `@capacitor/core` and `react` stay required.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

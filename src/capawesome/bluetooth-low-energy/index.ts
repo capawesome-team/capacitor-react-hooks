@@ -116,7 +116,9 @@ export interface UseBluetoothLowEnergyScanSessionResult {
  * `deviceScanned` listener and starts scanning, `stop` reverses both.
  * Unmounting while scanning stops the session.
  *
- * Each device is listed once with its most recent advertisement data.
+ * Each device is listed once with its most recent advertisement data. Since
+ * `deviceScanned` fires for every advertisement packet, the component renders
+ * once per packet while scanning.
  *
  * Only available on Android and iOS.
  */

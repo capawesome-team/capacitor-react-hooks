@@ -18,6 +18,7 @@ export interface UseWatchPositionResult {
 /** Plugin methods plus `isPluginAvailable`. */
 export const useGeolocation = createMethodsHook('Geolocation', Geolocation, [
   'getCurrentPosition',
+  'getLocationButtonState',
   'checkPermissions',
   'requestPermissions',
 ]);

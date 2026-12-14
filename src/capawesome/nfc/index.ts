@@ -21,7 +21,12 @@ import type { ListenerOptions } from '../../core';
 
 const discardStopError = () => undefined;
 
-/** Plugin methods plus `isPluginAvailable`. */
+/**
+ * Plugin methods plus `isPluginAvailable`.
+ *
+ * `startEmulation` and `stopEmulation` are only available on iOS. They are
+ * experimental and can change in a minor release.
+ */
 export const useNfc = createMethodsHook('Nfc', Nfc, [
   'startScanSession',
   'stopScanSession',
@@ -47,7 +52,9 @@ export const useNfc = createMethodsHook('Nfc', Nfc, [
 /**
  * The NFC permission status, checked on mount.
  *
- * On Android and iOS, the permission is always granted.
+ * On Android and iOS, the permission is granted on every device with NFC. On a
+ * device without NFC, the check rejects with `UNAVAILABLE`, which the hook
+ * exposes as `error`.
  */
 export const useNfcPermissions = createPermissionsHook(Nfc);
 
@@ -69,7 +76,9 @@ export interface UseNfcScanSessionResult {
  * when the user cancels it.
  *
  * Session errors are not exposed here. Observe them with
- * `useNfcScanSessionError`.
+ * `useNfcScanSessionError`. On iOS, some errors end the session, but the error
+ * event does not say which ones, so `isScanning` can stay `true` after such an
+ * error. Call `stop` to reset it.
  */
 export function useNfcScanSession(): UseNfcScanSessionResult {
   const [isScanning, setIsScanning] = useState(false);
@@ -147,7 +156,8 @@ export function useNfcCommandReceived(
 /**
  * Invokes `callback` whenever an emulation session fails with an error.
  *
- * Only available on iOS.
+ * Only available on iOS. The event is experimental and can change in a minor
+ * release.
  */
 export function useNfcEmulationFailed(
   callback: (event: EmulationFailedEvent) => void,
