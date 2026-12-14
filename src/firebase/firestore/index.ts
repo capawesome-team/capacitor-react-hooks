@@ -1,4 +1,6 @@
 import type {
+  AddCollectionGroupSnapshotListenerCallback,
+  AddCollectionGroupSnapshotListenerOptions,
   AddCollectionSnapshotListenerCallback,
   AddCollectionSnapshotListenerOptions,
   AddDocumentSnapshotListenerCallback,
@@ -6,6 +8,7 @@ import type {
   CallbackId,
   DocumentData,
   DocumentSnapshot,
+  GetCollectionGroupResult,
   GetCollectionResult,
   GetDocumentResult,
 } from '@capacitor-firebase/firestore';
@@ -20,6 +23,12 @@ export type UseDocumentSnapshotOptions = Omit<AddDocumentSnapshotListenerOptions
 /** Snapshot listener options without the collection reference. */
 export type UseCollectionSnapshotOptions = Omit<AddCollectionSnapshotListenerOptions, 'reference'>;
 
+/** Snapshot listener options without the collection group reference. */
+export type UseCollectionGroupSnapshotOptions = Omit<
+  AddCollectionGroupSnapshotListenerOptions,
+  'reference'
+>;
+
 export interface UseDocumentSnapshotResult<T> {
   /** The latest document snapshot, or `undefined` until the first one arrives. */
   snapshot: DocumentSnapshot<T> | undefined;
@@ -29,6 +38,13 @@ export interface UseDocumentSnapshotResult<T> {
 
 export interface UseCollectionSnapshotResult<T> {
   /** The latest collection snapshots, or `undefined` until the first ones arrive. */
+  snapshots: DocumentSnapshot<T>[] | undefined;
+  /** The latest listener error, or `undefined` if the listener is healthy. */
+  error: Error | undefined;
+}
+
+export interface UseCollectionGroupSnapshotResult<T> {
+  /** The latest collection group snapshots, or `undefined` until the first ones arrive. */
   snapshots: DocumentSnapshot<T>[] | undefined;
   /** The latest listener error, or `undefined` if the listener is healthy. */
   error: Error | undefined;
@@ -97,6 +113,29 @@ export function useCollectionSnapshot<T extends DocumentData = DocumentData>(
     [listenerOptions],
   );
   const { event, error } = useSnapshotSubscription<GetCollectionResult<T>>(start);
+  return { snapshots: event?.snapshots, error };
+}
+
+/**
+ * Subscribes to the collection group referred to by `reference` for the
+ * lifetime of the component and resubscribes whenever the reference or the
+ * options change. Errors reported by the listener are exposed as `error`
+ * instead of being thrown.
+ */
+export function useCollectionGroupSnapshot<T extends DocumentData = DocumentData>(
+  reference: string,
+  options?: UseCollectionGroupSnapshotOptions,
+): UseCollectionGroupSnapshotResult<T> {
+  const listenerOptions = useStableOptions<AddCollectionGroupSnapshotListenerOptions>({
+    ...options,
+    reference,
+  });
+  const start = useCallback(
+    (callback: AddCollectionGroupSnapshotListenerCallback<T>) =>
+      FirebaseFirestore.addCollectionGroupSnapshotListener<T>(listenerOptions, callback),
+    [listenerOptions],
+  );
+  const { event, error } = useSnapshotSubscription<GetCollectionGroupResult<T>>(start);
   return { snapshots: event?.snapshots, error };
 }
 

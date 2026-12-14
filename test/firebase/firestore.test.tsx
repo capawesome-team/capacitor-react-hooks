@@ -2,6 +2,7 @@ import { FirebaseFirestore } from '@capacitor-firebase/firestore';
 import { act, renderHook } from '@testing-library/react';
 
 import {
+  useCollectionGroupSnapshot,
   useCollectionSnapshot,
   useDocumentSnapshot,
   useFirebaseFirestore,
@@ -22,6 +23,7 @@ vi.mock('@capacitor-firebase/firestore', () => {
   const plugin = {
     addDocumentSnapshotListener: vi.fn(addSnapshotListener),
     addCollectionSnapshotListener: vi.fn(addSnapshotListener),
+    addCollectionGroupSnapshotListener: vi.fn(addSnapshotListener),
     removeSnapshotListener: vi.fn(async ({ callbackId }: { callbackId: string }) => {
       listeners.delete(callbackId);
     }),
@@ -128,6 +130,20 @@ describe('firebase/firestore', () => {
       wrapper: StrictModeWrapper,
     });
     await flushMicrotasks();
+    act(() => fake.emit({ snapshots: [alan, ada] }));
+    expect(result.current.snapshots).toEqual([alan, ada]);
+    expect(result.current.error).toBeUndefined();
+  });
+
+  it('useCollectionGroupSnapshot delivers collection group snapshots', async () => {
+    const { result } = renderHook(() => useCollectionGroupSnapshot<{ first: string }>('users'), {
+      wrapper: StrictModeWrapper,
+    });
+    await flushMicrotasks();
+    expect(FirebaseFirestore.addCollectionGroupSnapshotListener).toHaveBeenCalledWith(
+      { reference: 'users' },
+      expect.any(Function),
+    );
     act(() => fake.emit({ snapshots: [alan, ada] }));
     expect(result.current.snapshots).toEqual([alan, ada]);
     expect(result.current.error).toBeUndefined();
