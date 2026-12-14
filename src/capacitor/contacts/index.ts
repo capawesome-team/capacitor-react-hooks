@@ -13,4 +13,5 @@ export const useContacts = createMethodsHook('Contacts', Contacts, [
   'save',
   'remove',
   'pickContact',
+  'pickContactField',
 ]);

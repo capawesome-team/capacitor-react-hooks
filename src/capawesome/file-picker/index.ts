@@ -11,6 +11,7 @@ export const useFilePicker = createMethodsHook('FilePicker', FilePicker, [
   'pickMedia',
   'pickVideos',
   'convertHeicToJpeg',
+  'convertRawToJpeg',
   'copyFile',
   'checkPermissions',
   'requestPermissions',

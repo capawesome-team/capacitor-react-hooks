@@ -1,5 +1,5 @@
 import type {
-  RecordingErrorEvent,
+  RecordingFailedEvent,
   RecordingStoppedEvent,
 } from '@capawesome-team/capacitor-audio-recorder';
 import { AudioRecorder } from '@capawesome-team/capacitor-audio-recorder';
@@ -23,16 +23,14 @@ export const useAudioRecorder = createMethodsHook('AudioRecorder', AudioRecorder
 export const useAudioRecorderPermissions = createPermissionsHook(AudioRecorder);
 
 /**
- * Invokes `callback` whenever an error occurs during a recording. The recording
- * is cancelled in that case.
- *
- * Only available on iOS.
+ * Invokes `callback` whenever a recording fails. The recording is cancelled in
+ * that case, so no audio is available.
  */
-export function useRecordingError(
-  callback: (event: RecordingErrorEvent) => void,
+export function useRecordingFailed(
+  callback: (event: RecordingFailedEvent) => void,
   options?: ListenerOptions,
 ): void {
-  usePluginListener(AudioRecorder, 'recordingError', callback, options);
+  usePluginListener(AudioRecorder, 'recordingFailed', callback, options);
 }
 
 /**
@@ -52,8 +50,8 @@ export function useRecordingResumed(callback: () => void, options?: ListenerOpti
 }
 
 /**
- * Invokes `callback` whenever the recording is stopped. Cancelled and paused
- * recordings as well as recording errors do not emit this event.
+ * Invokes `callback` whenever the recording is stopped. Cancelled, paused and
+ * failed recordings do not emit this event.
  */
 export function useRecordingStopped(
   callback: (event: RecordingStoppedEvent) => void,

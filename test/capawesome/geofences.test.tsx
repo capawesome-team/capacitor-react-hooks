@@ -3,9 +3,10 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 
 import {
   useGeofences,
+  useGeofencesNotificationActionPerformed,
   useGeofencesPermissions,
-  useGeofencesSyncFailed,
-  useGeofenceTransition,
+  useGeofencesTransitionDetected,
+  useGeofencesUploadFailed,
 } from '../../src/capawesome/geofences';
 import type { FakePlugin } from '../harness';
 import { StrictModeWrapper } from '../strict-mode';
@@ -32,6 +33,13 @@ vi.mock('@capawesome-team/capacitor-geofences', async () => {
 const fake = (Geofences as unknown as { __fake: FakePlugin }).__fake;
 
 const flushMicrotasks = () => act(() => Promise.resolve());
+const transition = {
+  geofenceId: 'geofence-1',
+  latitude: 37.33182,
+  longitude: -122.03118,
+  timestamp: 1748874591694,
+  type: 'ENTER',
+};
 
 describe('capawesome/geofences', () => {
   beforeEach(() => {
@@ -56,33 +64,36 @@ describe('capawesome/geofences', () => {
     expect(result.current.status?.location).toBe('granted');
   });
 
-  it('useGeofenceTransition delivers events and detaches on unmount', async () => {
+  it('useGeofencesTransitionDetected delivers events and detaches on unmount', async () => {
     const callback = vi.fn();
-    const { unmount } = renderHook(() => useGeofenceTransition(callback), {
+    const { unmount } = renderHook(() => useGeofencesTransitionDetected(callback), {
       wrapper: StrictModeWrapper,
     });
     await flushMicrotasks();
-    const event = {
-      id: 'geofence-1',
-      latitude: 37.33182,
-      longitude: -122.03118,
-      timestamp: 1748874591694,
-      transitionType: 'ENTER',
-    };
-    act(() => fake.emit('geofenceTransition', event));
-    expect(callback).toHaveBeenCalledExactlyOnceWith(event);
+    act(() => fake.emit('transitionDetected', { transition }));
+    expect(callback).toHaveBeenCalledExactlyOnceWith({ transition });
 
     unmount();
     await flushMicrotasks();
-    expect(fake.listenerCount('geofenceTransition')).toBe(0);
+    expect(fake.listenerCount('transitionDetected')).toBe(0);
   });
 
-  it('useGeofencesSyncFailed delivers events', async () => {
+  it('useGeofencesNotificationActionPerformed delivers events', async () => {
     const callback = vi.fn();
-    renderHook(() => useGeofencesSyncFailed(callback), { wrapper: StrictModeWrapper });
+    renderHook(() => useGeofencesNotificationActionPerformed(callback), {
+      wrapper: StrictModeWrapper,
+    });
+    await flushMicrotasks();
+    act(() => fake.emit('notificationActionPerformed', { transition }));
+    expect(callback).toHaveBeenCalledExactlyOnceWith({ transition });
+  });
+
+  it('useGeofencesUploadFailed delivers events', async () => {
+    const callback = vi.fn();
+    renderHook(() => useGeofencesUploadFailed(callback), { wrapper: StrictModeWrapper });
     await flushMicrotasks();
     const event = { message: 'Upload failed with status code 500.', statusCode: 500 };
-    act(() => fake.emit('syncFailed', event));
+    act(() => fake.emit('uploadFailed', event));
     expect(callback).toHaveBeenCalledExactlyOnceWith(event);
   });
 });

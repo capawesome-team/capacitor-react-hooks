@@ -1,6 +1,7 @@
 import type {
   AppState,
   BackButtonListenerEvent,
+  EdgeGestureListenerEvent,
   RestoredListenerEvent,
   URLOpenListenerEvent,
 } from '@capacitor/app';
@@ -23,6 +24,7 @@ export const useApp = createMethodsHook('App', App, [
   'minimizeApp',
   'getAppLanguage',
   'toggleBackButtonHandler',
+  'toggleEdgeGestureHandler',
 ]);
 
 /**
@@ -90,4 +92,21 @@ export function useBackButton(
   options?: ListenerOptions,
 ): void {
   usePluginListener(App, 'backButton', callback, options);
+}
+
+/**
+ * Invokes `callback` for each phase of a system edge swipe: one `start`, zero
+ * or more `progress`, then `commit` or `cancel`. On iOS, these are left and
+ * right edge pans. On Android, this is the predictive back gesture (Android
+ * 14+).
+ *
+ * Events only fire while the edge gesture handler is active. Turn it on with
+ * the `enableEdgeGestureHandler` configuration option or with
+ * `toggleEdgeGestureHandler({ enabled: true })`.
+ */
+export function useAppEdgeGesture(
+  callback: (event: EdgeGestureListenerEvent) => void,
+  options?: ListenerOptions,
+): void {
+  usePluginListener(App, 'edgeGesture', callback, options);
 }

@@ -7,12 +7,17 @@ import type { ListenerOptions } from '../../core';
 /** Plugin methods plus `isPluginAvailable`. */
 export const useLocalNotifications = createMethodsHook('LocalNotifications', LocalNotifications, [
   'schedule',
+  'update',
   'getPending',
   'registerActionTypes',
   'cancel',
+  'cancelAll',
   'getDeliveredNotifications',
   'removeDeliveredNotifications',
+  'removeDeliveredNotificationsById',
   'removeAllDeliveredNotifications',
+  'getByIds',
+  'getAll',
   'createChannel',
   'deleteChannel',
   'listChannels',

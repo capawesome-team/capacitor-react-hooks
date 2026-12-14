@@ -17,6 +17,8 @@ export const useAgeSignals = createMethodsHook('AgeSignals', AgeSignals, [
   'setNextAgeSignalsAccessResult',
   'setNextAgeSignalsException',
   'setNextAgeSignalsResult',
+  'setNextApplicableAgeFeaturesException',
+  'setNextApplicableAgeFeaturesResult',
   'setNextRequestAgeSignalsAccessException',
   'setUseFakeManager',
   'showSignificantUpdateAcknowledgment',

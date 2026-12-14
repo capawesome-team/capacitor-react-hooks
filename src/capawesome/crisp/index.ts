@@ -15,7 +15,8 @@ import type { ListenerOptions } from '../../core';
  *
  * `handlePushNotification`, `isCrispPushNotification` and
  * `setNotificationsEnabled` are only available on Android,
- * `setShouldPromptForNotificationPermission` only on iOS.
+ * `setShouldPromptForNotificationPermission` only on iOS and `setLocale` only
+ * on Web.
  */
 export const useCrisp = createMethodsHook('Crisp', Crisp, [
   'configure',
@@ -27,6 +28,7 @@ export const useCrisp = createMethodsHook('Crisp', Crisp, [
   'resetSession',
   'searchHelpdesk',
   'setCompany',
+  'setLocale',
   'setNotificationsEnabled',
   'setSessionBool',
   'setSessionInt',

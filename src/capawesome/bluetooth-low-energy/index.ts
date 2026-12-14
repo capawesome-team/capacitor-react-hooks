@@ -116,7 +116,9 @@ export interface UseBluetoothLowEnergyScanSessionResult {
  * `deviceScanned` listener and starts scanning, `stop` reverses both.
  * Unmounting while scanning stops the session.
  *
- * Each device is listed once with its most recent advertisement data.
+ * Each device is listed once with its most recent advertisement data. Since
+ * `deviceScanned` fires for every advertisement packet, the component renders
+ * once per packet while scanning.
  *
  * Only available on Android and iOS.
  */
@@ -207,7 +209,7 @@ export function useBluetoothLowEnergyCharacteristicChanged(
  * Invokes `callback` whenever a remote device requests to write a
  * characteristic.
  *
- * Only available on Android.
+ * Only available on Android and iOS.
  */
 export function useBluetoothLowEnergyCharacteristicWriteRequest(
   callback: (event: CharacteristicWriteRequestEvent) => void,
@@ -241,8 +243,9 @@ export function useBluetoothLowEnergyDeviceDisconnected(
 }
 
 /**
- * Invokes `callback` whenever a device is scanned. Devices are only scanned
- * while a scan is running: start one with `startScan` or use
+ * Invokes `callback` for every advertisement packet received during a scan, so
+ * the same device is reported again with each of its packets. Devices are only
+ * scanned while a scan is running: start one with `startScan` or use
  * `useBluetoothLowEnergyScanSession`, which does both.
  *
  * Only available on Android and iOS.

@@ -49,6 +49,7 @@ export const useFirebaseStorage = createMethodsHook('FirebaseStorage', FirebaseS
   'getMetadata',
   'listFiles',
   'updateMetadata',
+  'useEmulator',
 ]);
 
 /**

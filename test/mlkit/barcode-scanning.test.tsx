@@ -6,6 +6,7 @@ import {
   useBarcodeScannerSession,
   useBarcodeScanning,
   useBarcodeScanningPermissions,
+  useBarcodeScanningScanError,
   useGoogleBarcodeScannerModuleInstallProgress,
 } from '../../src/mlkit/barcode-scanning';
 import type { FakePlugin } from '../harness';
@@ -108,6 +109,14 @@ describe('mlkit/barcode-scanning', () => {
     await flushMicrotasks();
     act(() => fake.emit('googleBarcodeScannerModuleInstallProgress', { state: 2, progress: 42 }));
     expect(callback).toHaveBeenCalledExactlyOnceWith({ state: 2, progress: 42 });
+  });
+
+  it('useBarcodeScanningScanError delivers errors', async () => {
+    const callback = vi.fn();
+    renderHook(() => useBarcodeScanningScanError(callback), { wrapper: StrictModeWrapper });
+    await flushMicrotasks();
+    act(() => fake.emit('scanError', { message: 'Scan failed.' }));
+    expect(callback).toHaveBeenCalledExactlyOnceWith({ message: 'Scan failed.' });
   });
 
   it('useBarcodeScanningPermissions checks on mount and follows a request', async () => {

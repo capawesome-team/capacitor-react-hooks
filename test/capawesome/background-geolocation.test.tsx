@@ -5,6 +5,7 @@ import {
   useBackgroundGeolocation,
   useBackgroundGeolocationPermissions,
   useBackgroundGeolocationPositionChange,
+  useBackgroundGeolocationUploadFailed,
   useBackgroundGeolocationWatchSession,
 } from '../../src/capawesome/background-geolocation';
 import type { FakePlugin } from '../harness';
@@ -145,5 +146,16 @@ describe('capawesome/background-geolocation', () => {
     unmount();
     await flushMicrotasks();
     expect(fake.listenerCount('positionChange')).toBe(0);
+  });
+
+  it('useBackgroundGeolocationUploadFailed delivers events', async () => {
+    const callback = vi.fn();
+    renderHook(() => useBackgroundGeolocationUploadFailed(callback), {
+      wrapper: StrictModeWrapper,
+    });
+    await flushMicrotasks();
+    const event = { message: 'Upload failed with status code 500.', statusCode: 500 };
+    act(() => fake.emit('uploadFailed', event));
+    expect(callback).toHaveBeenCalledExactlyOnceWith(event);
   });
 });

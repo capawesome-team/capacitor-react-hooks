@@ -26,6 +26,7 @@ export const useVault = createMethodsHook('Vault', Vault, [
   'isLocked',
   'lock',
   'removeValue',
+  'setPasscode',
   'setValue',
   'unlock',
 ]);

@@ -18,12 +18,16 @@ import type { ListenerOptions } from '../../core';
 export const useIntune = createMethodsHook('Intune', Intune, [
   'acquireToken',
   'acquireTokenSilent',
+  'decryptFile',
   'getAppConfig',
   'getEnrolledAccount',
   'getPolicy',
   'getSdkVersion',
+  'isFileEncrypted',
   'loginAndEnrollAccount',
+  'protectFile',
   'registerAndEnrollAccount',
+  'remediateCompliance',
   'showDiagnosticConsole',
   'unenrollAccount',
 ]);

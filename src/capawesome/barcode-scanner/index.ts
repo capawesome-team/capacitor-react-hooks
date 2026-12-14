@@ -20,6 +20,7 @@ const discardStopError = () => undefined;
 /** Plugin methods plus `isPluginAvailable`. */
 export const useBarcodeScanner = createMethodsHook('BarcodeScanner', BarcodeScanner, [
   'checkPermissions',
+  'getAvailableCameras',
   'getZoomRatioRange',
   'isAvailable',
   'openSettings',

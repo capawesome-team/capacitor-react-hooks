@@ -4,7 +4,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import {
   useAudioRecorder,
   useAudioRecorderPermissions,
-  useRecordingError,
+  useRecordingFailed,
   useRecordingPaused,
   useRecordingResumed,
   useRecordingStopped,
@@ -20,7 +20,10 @@ vi.mock('@capawesome-team/capacitor-audio-recorder', async () => {
   fake.plugin.pauseRecording = vi.fn(async () => undefined);
   fake.plugin.resumeRecording = vi.fn(async () => undefined);
   fake.plugin.startRecording = vi.fn(async () => undefined);
-  fake.plugin.stopRecording = vi.fn(async () => ({ duration: 4200, uri: 'file:///recording.aac' }));
+  fake.plugin.stopRecording = vi.fn(async () => ({
+    durationMs: 4200,
+    uri: 'file:///recording.aac',
+  }));
   fake.plugin.checkPermissions = vi.fn(async () => ({ recordAudio: 'prompt' }));
   fake.plugin.requestPermissions = vi.fn(async () => ({ recordAudio: 'granted' }));
   return { AudioRecorder: Object.assign(fake.plugin, { __fake: fake }) };
@@ -30,7 +33,7 @@ const fake = (AudioRecorder as unknown as { __fake: FakePlugin }).__fake;
 const startRecording = vi.mocked(AudioRecorder.startRecording);
 
 const flushMicrotasks = () => act(() => Promise.resolve());
-const recordingStopped = { duration: 4200, uri: 'file:///recording.aac' };
+const recordingStopped = { durationMs: 4200, uri: 'file:///recording.aac' };
 
 describe('capawesome/audio-recorder', () => {
   beforeEach(() => {
@@ -51,11 +54,11 @@ describe('capawesome/audio-recorder', () => {
     expect(fake.listenerCount('recordingStopped')).toBe(0);
   });
 
-  it('useRecordingError delivers events', async () => {
+  it('useRecordingFailed delivers events', async () => {
     const callback = vi.fn();
-    renderHook(() => useRecordingError(callback), { wrapper: StrictModeWrapper });
+    renderHook(() => useRecordingFailed(callback), { wrapper: StrictModeWrapper });
     await flushMicrotasks();
-    act(() => fake.emit('recordingError', { message: 'Recording failed.' }));
+    act(() => fake.emit('recordingFailed', { message: 'Recording failed.' }));
     expect(callback).toHaveBeenCalledExactlyOnceWith({ message: 'Recording failed.' });
   });
 
