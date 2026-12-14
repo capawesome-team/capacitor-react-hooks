@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/capawesome-team/capacitor-react-hooks/compare/v0.1.1...v0.1.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* publish the peer dependency ranges to npm ([4d7d9a5](https://github.com/capawesome-team/capacitor-react-hooks/commit/4d7d9a553e230592e1a6d56e263739bbe5cc64cd))
+
 ## [0.1.1](https://github.com/capawesome-team/capacitor-react-hooks/compare/v0.1.0...v0.1.1) (2026-12-14)
 
 
