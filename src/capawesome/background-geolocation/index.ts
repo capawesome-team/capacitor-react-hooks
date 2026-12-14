@@ -3,7 +3,7 @@ import type {
   PositionChangeEvent,
   PositionErrorEvent,
   StartWatchingOptions,
-  SyncFailedEvent,
+  UploadFailedEvent,
 } from '@capawesome-team/capacitor-background-geolocation';
 import { BackgroundGeolocation } from '@capawesome-team/capacitor-background-geolocation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -28,15 +28,20 @@ export const useBackgroundGeolocation = createMethodsHook(
   'BackgroundGeolocation',
   BackgroundGeolocation,
   [
-    'clearSyncQueue',
+    'clearQueue',
+    'deleteQueuedPositions',
+    'getConfig',
     'getCurrentPosition',
-    'getSyncStatus',
+    'getQueuedPositions',
+    'getQueueStatus',
     'isWatching',
     'openSettings',
     'requestTemporaryFullAccuracy',
+    'resetConfig',
+    'setConfig',
     'startWatching',
     'stopWatching',
-    'triggerSync',
+    'triggerUpload',
     'checkPermissions',
     'requestPermissions',
   ],
@@ -173,13 +178,13 @@ export function useBackgroundGeolocationPositionError(
 }
 
 /**
- * Invokes `callback` whenever an upload attempt of buffered positions fails.
+ * Invokes `callback` whenever an upload attempt of queued positions fails.
  *
  * Only available on Android and iOS.
  */
-export function useBackgroundGeolocationSyncFailed(
-  callback: (event: SyncFailedEvent) => void,
+export function useBackgroundGeolocationUploadFailed(
+  callback: (event: UploadFailedEvent) => void,
   options?: ListenerOptions,
 ): void {
-  usePluginListener(BackgroundGeolocation, 'syncFailed', callback, options);
+  usePluginListener(BackgroundGeolocation, 'uploadFailed', callback, options);
 }

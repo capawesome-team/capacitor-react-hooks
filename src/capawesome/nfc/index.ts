@@ -1,5 +1,6 @@
 import type {
   CommandReceivedEvent,
+  EmulationFailedEvent,
   NfcLinkDeactivatedEvent,
   NfcTag,
   NfcTagScannedEvent,
@@ -24,6 +25,8 @@ const discardStopError = () => undefined;
 export const useNfc = createMethodsHook('Nfc', Nfc, [
   'startScanSession',
   'stopScanSession',
+  'startEmulation',
+  'stopEmulation',
   'write',
   'respond',
   'makeReadOnly',
@@ -131,7 +134,8 @@ export function useNfcScanSession(): UseNfcScanSessionResult {
  * Invokes `callback` whenever a NFC reader sends an Application Protocol Data
  * Unit (APDU).
  *
- * Only available on Android.
+ * Only available on Android and iOS. On iOS, only during an emulation session
+ * started with `startEmulation`.
  */
 export function useNfcCommandReceived(
   callback: (event: CommandReceivedEvent) => void,
@@ -141,9 +145,22 @@ export function useNfcCommandReceived(
 }
 
 /**
+ * Invokes `callback` whenever an emulation session fails with an error.
+ *
+ * Only available on iOS.
+ */
+export function useNfcEmulationFailed(
+  callback: (event: EmulationFailedEvent) => void,
+  options?: ListenerOptions,
+): void {
+  usePluginListener(Nfc, 'emulationFailed', callback, options);
+}
+
+/**
  * Invokes `callback` whenever the NFC link to the remote device is deactivated.
  *
- * Only available on Android.
+ * Only available on Android and iOS. On iOS, only during an emulation session
+ * started with `startEmulation`.
  */
 export function useNfcLinkDeactivated(
   callback: (event: NfcLinkDeactivatedEvent) => void,

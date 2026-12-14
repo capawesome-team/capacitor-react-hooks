@@ -7,8 +7,10 @@ import {
   useFirebaseMessagingNotificationActionPerformed,
   useFirebaseMessagingNotificationReceived,
   useFirebaseMessagingPermissions,
+  useFirebaseMessagingRegistered,
   useFirebaseMessagingToken,
   useFirebaseMessagingTokenReceived,
+  useFirebaseMessagingUnregistered,
 } from '../../src/firebase/messaging';
 import type { FakePlugin } from '../harness';
 import { StrictModeWrapper } from '../strict-mode';
@@ -116,6 +118,24 @@ describe('firebase/messaging', () => {
     expect(callback).toHaveBeenCalledExactlyOnceWith(event);
     unmount();
     expect(fake.listenerCount('notificationActionPerformed')).toBe(0);
+  });
+
+  it('useFirebaseMessagingRegistered and useFirebaseMessagingUnregistered deliver events', async () => {
+    const onRegistered = vi.fn();
+    const onUnregistered = vi.fn();
+    renderHook(
+      () => {
+        useFirebaseMessagingRegistered(onRegistered);
+        useFirebaseMessagingUnregistered(onUnregistered);
+      },
+      { wrapper: StrictModeWrapper },
+    );
+    await flushMicrotasks();
+    const event = { installationId: 'installation-id' };
+    act(() => fake.emit('registered', event));
+    act(() => fake.emit('unregistered', event));
+    expect(onRegistered).toHaveBeenCalledExactlyOnceWith(event);
+    expect(onUnregistered).toHaveBeenCalledExactlyOnceWith(event);
   });
 
   it('useFirebaseMessagingPermissions checks the permissions on mount', async () => {

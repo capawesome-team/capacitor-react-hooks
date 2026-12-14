@@ -5,6 +5,7 @@ import {
   useFileTransfer,
   useFileTransferPermissions,
   useTransferCompleted,
+  useTransferInterrupted,
   useTransferProgress,
 } from '../../src/capawesome/file-transfer';
 import type { FakePlugin } from '../harness';
@@ -67,6 +68,15 @@ describe('capawesome/file-transfer', () => {
     await flushMicrotasks();
     act(() => fake.emit('transferCompleted', completedEvent));
     expect(callback).toHaveBeenCalledExactlyOnceWith(completedEvent);
+  });
+
+  it('useTransferInterrupted delivers events', async () => {
+    const callback = vi.fn();
+    const interruptedEvent = { id: 'transfer-1', reason: 'appTerminated' };
+    renderHook(() => useTransferInterrupted(callback), { wrapper: StrictModeWrapper });
+    await flushMicrotasks();
+    act(() => fake.emit('transferInterrupted', interruptedEvent));
+    expect(callback).toHaveBeenCalledExactlyOnceWith(interruptedEvent);
   });
 
   it('useFileTransferPermissions checks on mount and follows a request', async () => {

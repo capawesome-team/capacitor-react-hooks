@@ -3,7 +3,9 @@ import type {
   GetTokenOptions,
   NotificationActionPerformedEvent,
   NotificationReceivedEvent,
+  RegisteredEvent,
   TokenReceivedEvent,
+  UnregisteredEvent,
 } from '@capacitor-firebase/messaging';
 import { FirebaseMessaging } from '@capacitor-firebase/messaging';
 import { useCallback, useMemo, useState } from 'react';
@@ -32,21 +34,26 @@ export interface UseFirebaseMessagingTokenResult {
  * Plugin methods plus `isPluginAvailable`.
  *
  * `subscribeToTopic` and `unsubscribeFromTopic` are only available for Android
- * and iOS, the channel methods only for Android (SDK 26+).
+ * and iOS, the channel methods only for Android (SDK 26+) and
+ * `completeNotification` only for iOS.
  */
 export const useFirebaseMessaging = createMethodsHook('FirebaseMessaging', FirebaseMessaging, [
   'checkPermissions',
+  'completeNotification',
   'createChannel',
   'deleteChannel',
   'deleteToken',
   'getDeliveredNotifications',
   'getToken',
+  'isAvailable',
   'isSupported',
   'listChannels',
+  'register',
   'removeAllDeliveredNotifications',
   'removeDeliveredNotifications',
   'requestPermissions',
   'subscribeToTopic',
+  'unregister',
   'unsubscribeFromTopic',
 ]);
 
@@ -141,4 +148,31 @@ export function useFirebaseMessagingNotificationActionPerformed(
   options?: ListenerOptions,
 ): void {
   usePluginListener(FirebaseMessaging, 'notificationActionPerformed', callback, options);
+}
+
+/**
+ * Invokes `callback` when the app instance is registered with FCM. The event
+ * carries its Firebase Installation ID (FID).
+ *
+ * On Android and iOS, the event is only emitted when Firebase Installation IDs
+ * are enabled.
+ */
+export function useFirebaseMessagingRegistered(
+  callback: (event: RegisteredEvent) => void,
+  options?: ListenerOptions,
+): void {
+  usePluginListener(FirebaseMessaging, 'registered', callback, options);
+}
+
+/**
+ * Invokes `callback` when the app instance is unregistered from FCM.
+ *
+ * On Android and iOS, the event is only emitted when Firebase Installation IDs
+ * are enabled.
+ */
+export function useFirebaseMessagingUnregistered(
+  callback: (event: UnregisteredEvent) => void,
+  options?: ListenerOptions,
+): void {
+  usePluginListener(FirebaseMessaging, 'unregistered', callback, options);
 }

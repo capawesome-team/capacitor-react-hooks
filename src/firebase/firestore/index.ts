@@ -37,13 +37,20 @@ export interface UseCollectionSnapshotResult<T> {
 /** Plugin methods plus `isPluginAvailable`. */
 export const useFirebaseFirestore = createMethodsHook('FirebaseFirestore', FirebaseFirestore, [
   'addDocument',
+  'clearPersistence',
   'deleteDocument',
+  'disableNetwork',
+  'disablePersistence',
+  'enableNetwork',
+  'enablePersistence',
   'getCollection',
   'getCollectionGroup',
   'getCountFromServer',
   'getDocument',
   'setDocument',
+  'terminate',
   'updateDocument',
+  'useEmulator',
   'writeBatch',
 ]);
 

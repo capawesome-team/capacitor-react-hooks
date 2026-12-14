@@ -1,6 +1,7 @@
 import type {
   TransferCompletedEvent,
   TransferFailedEvent,
+  TransferInterruptedEvent,
   TransferProgressEvent,
 } from '@capawesome-team/capacitor-file-transfer';
 import { FileTransfer } from '@capawesome-team/capacitor-file-transfer';
@@ -17,6 +18,7 @@ export const useFileTransfer = createMethodsHook('FileTransfer', FileTransfer, [
   'pauseTransferById',
   'requestPermissions',
   'resumeTransferById',
+  'setConfig',
   'startDownload',
   'startUpload',
 ]);
@@ -59,6 +61,24 @@ export function useTransferFailed(
   options?: ListenerOptions,
 ): void {
   usePluginListener(FileTransfer, 'transferFailed', callback, options);
+}
+
+/**
+ * Invokes `callback` whenever the system interrupts a transfer. Resume an
+ * interrupted transfer with `resumeTransferById(...)`.
+ *
+ * The listener is global: it receives the events of every transfer, so match
+ * `event.id` against the identifier returned by `startDownload(...)` or
+ * `startUpload(...)` to follow a single transfer. Events that occur while no
+ * listener is registered are retained and delivered once a listener is added,
+ * so interruptions caused by the termination of the app are delivered on the
+ * next app start.
+ */
+export function useTransferInterrupted(
+  callback: (event: TransferInterruptedEvent) => void,
+  options?: ListenerOptions,
+): void {
+  usePluginListener(FileTransfer, 'transferInterrupted', callback, options);
 }
 
 /**

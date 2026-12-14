@@ -32,6 +32,7 @@ export const useFirebaseRemoteConfig = createMethodsHook(
     'getInfo',
     'getNumber',
     'getString',
+    'setCustomSignals',
     'setDefaults',
     'setSettings',
   ],

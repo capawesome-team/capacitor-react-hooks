@@ -10,7 +10,8 @@ vi.mock('@capawesome/capacitor-haptics', async () => {
   fake.plugin.impact = vi.fn(async () => undefined);
   fake.plugin.isAvailable = vi.fn(async () => ({ available: true }));
   fake.plugin.notification = vi.fn(async () => undefined);
-  fake.plugin.performAndroidHaptic = vi.fn(async () => undefined);
+  fake.plugin.performAndroidHapticFeedback = vi.fn(async () => undefined);
+  fake.plugin.playAndroidComposition = vi.fn(async () => undefined);
   fake.plugin.playPattern = vi.fn(async () => undefined);
   fake.plugin.selectionStart = vi.fn(async () => undefined);
   fake.plugin.selectionChanged = vi.fn(async () => undefined);

@@ -3,6 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 
 import {
   useNfc,
+  useNfcEmulationFailed,
   useNfcPermissions,
   useNfcScanSession,
   useNfcTagScanned,
@@ -118,5 +119,13 @@ describe('capawesome/nfc', () => {
     expect(callback).toHaveBeenCalledExactlyOnceWith({ nfcTag });
     unmount();
     expect(fake.listenerCount('nfcTagScanned')).toBe(0);
+  });
+
+  it('useNfcEmulationFailed delivers events', async () => {
+    const callback = vi.fn();
+    renderHook(() => useNfcEmulationFailed(callback), { wrapper: StrictModeWrapper });
+    await flushMicrotasks();
+    act(() => fake.emit('emulationFailed', { message: 'Emulation failed.' }));
+    expect(callback).toHaveBeenCalledExactlyOnceWith({ message: 'Emulation failed.' });
   });
 });

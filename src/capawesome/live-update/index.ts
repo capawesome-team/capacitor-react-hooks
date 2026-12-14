@@ -21,6 +21,7 @@ export const useLiveUpdate = createMethodsHook('LiveUpdate', LiveUpdate, [
   'clearBlockedBundles',
   'deleteBundle',
   'downloadBundle',
+  'downloadLatestBundle',
   'fetchChannels',
   'fetchLatestBundle',
   'getBlockedBundles',

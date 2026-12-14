@@ -2,6 +2,7 @@ import type {
   Barcode,
   BarcodesScannedEvent,
   GoogleBarcodeScannerModuleInstallProgressEvent,
+  ScanErrorEvent,
   StartScanOptions,
 } from '@capacitor-mlkit/barcode-scanning';
 import { BarcodeScanner } from '@capacitor-mlkit/barcode-scanning';
@@ -23,6 +24,7 @@ export const useBarcodeScanning = createMethodsHook('BarcodeScanner', BarcodeSca
   'stopScan',
   'readBarcodesFromImage',
   'scan',
+  'isAvailable',
   'isSupported',
   'enableTorch',
   'disableTorch',
@@ -123,4 +125,16 @@ export function useGoogleBarcodeScannerModuleInstallProgress(
   options?: ListenerOptions,
 ): void {
   usePluginListener(BarcodeScanner, 'googleBarcodeScannerModuleInstallProgress', callback, options);
+}
+
+/**
+ * Invokes `callback` whenever an error occurs during the scan.
+ *
+ * Only available on Android and iOS.
+ */
+export function useBarcodeScanningScanError(
+  callback: (event: ScanErrorEvent) => void,
+  options?: ListenerOptions,
+): void {
+  usePluginListener(BarcodeScanner, 'scanError', callback, options);
 }

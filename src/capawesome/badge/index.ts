@@ -9,6 +9,7 @@ export const useBadge = createMethodsHook('Badge', Badge, [
   'increase',
   'decrease',
   'clear',
+  'isAvailable',
   'isSupported',
   'checkPermissions',
   'requestPermissions',

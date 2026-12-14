@@ -66,7 +66,7 @@ describe('capawesome/bluetooth-low-energy', () => {
   });
 
   it('useBluetoothLowEnergyScanSession starts scanning and collects scanned devices', async () => {
-    const options = { allowDuplicates: true };
+    const options = { serviceIds: ['0000180d-0000-1000-8000-00805f9b34fb'] };
     const { result } = renderHook(() => useBluetoothLowEnergyScanSession(), {
       wrapper: StrictModeWrapper,
     });

@@ -1,7 +1,12 @@
 import { AudioPlayer } from '@capawesome-team/capacitor-audio-player';
 import { act, renderHook } from '@testing-library/react';
 
-import { useAudioPlayer, useAudioPlayerStop } from '../../src/capawesome/audio-player';
+import {
+  useAudioPlayer,
+  useAudioPlayerPlaybackStateChanged,
+  useAudioPlayerStop,
+  useAudioPlayerTrackChange,
+} from '../../src/capawesome/audio-player';
 import type { FakePlugin } from '../harness';
 import { StrictModeWrapper } from '../strict-mode';
 
@@ -43,6 +48,23 @@ describe('capawesome/audio-player', () => {
     unmount();
     await flushMicrotasks();
     expect(fake.listenerCount('stop')).toBe(0);
+  });
+
+  it('useAudioPlayerPlaybackStateChanged and useAudioPlayerTrackChange deliver events', async () => {
+    const onPlaybackStateChanged = vi.fn();
+    const onTrackChange = vi.fn();
+    renderHook(
+      () => {
+        useAudioPlayerPlaybackStateChanged(onPlaybackStateChanged);
+        useAudioPlayerTrackChange(onTrackChange);
+      },
+      { wrapper: StrictModeWrapper },
+    );
+    await flushMicrotasks();
+    act(() => fake.emit('playbackStateChanged', { state: 'PAUSED' }));
+    act(() => fake.emit('trackChange', { index: 1 }));
+    expect(onPlaybackStateChanged).toHaveBeenCalledExactlyOnceWith({ state: 'PAUSED' });
+    expect(onTrackChange).toHaveBeenCalledExactlyOnceWith({ index: 1 });
   });
 
   it('useAudioPlayer exposes bound methods', async () => {

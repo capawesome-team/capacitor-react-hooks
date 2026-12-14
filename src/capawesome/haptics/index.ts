@@ -5,13 +5,15 @@ import { createMethodsHook } from '../../core';
 /**
  * Plugin methods plus `isPluginAvailable`.
  *
- * `performAndroidHaptic` is only available on Android.
+ * `performAndroidHapticFeedback` is only available on Android,
+ * `playAndroidComposition` only on Android 12+.
  */
 export const useHaptics = createMethodsHook('Haptics', Haptics, [
   'impact',
   'isAvailable',
   'notification',
-  'performAndroidHaptic',
+  'performAndroidHapticFeedback',
+  'playAndroidComposition',
   'playPattern',
   'selectionStart',
   'selectionChanged',

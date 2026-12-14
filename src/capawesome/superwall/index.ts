@@ -34,6 +34,7 @@ export const useSuperwall = createMethodsHook('Superwall', Superwall, [
   'identify',
   'register',
   'reset',
+  'restorePurchases',
   'setUserAttributes',
 ]);
 
