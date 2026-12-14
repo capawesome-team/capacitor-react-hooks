@@ -1,6 +1,6 @@
 // Regenerates peerDependencies and peerDependenciesMeta from the Capacitor
-// plugin devDependencies: every plugin becomes an optional peer with an honest
-// major range. `@capacitor/core` and `react` stay required.
+// plugin devDependencies: every plugin becomes an optional peer with the tested
+// major version as its lower bound. `@capacitor/core` and `react` stay required.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +19,7 @@ for (const [name, version] of Object.entries(packageJson.devDependencies)) {
     continue;
   }
   const major = version.replace(/^[^\d]*/, '').split('.')[0];
-  peers[name] = `^${major}.0.0`;
+  peers[name] = `>=${major}.0.0`;
   meta[name] = { optional: true };
 }
 
