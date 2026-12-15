@@ -8,15 +8,6 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@capacitor-firebase/authentication": "8.3.0",
-    "@capacitor-firebase/firestore": "8.3.0",
-    "@capacitor-mlkit/barcode-scanning": "8.1.0",
-    "@capacitor/core": "8.0.0",
-    "@capacitor/geolocation": "8.2.1",
-    "@capacitor/keyboard": "8.0.5",
-    "@capacitor/network": "8.0.1",
-    "@capacitor/preferences": "8.0.1",
-    "@capacitor/push-notifications": "8.1.2",
     "@capawesome/capacitor-react-hooks": "file:..",
     "react": "19.1.0",
     "react-dom": "19.1.0"
